@@ -1,0 +1,243 @@
+{
+  "name": "vscode-git-ui",
+  "displayName": "Git UI",
+  "description": "JetBrains-style Git log, graph and clickable file annotations for VS Code",
+  "version": "1.0.0",
+  "publisher": "Ollyxar",
+  "repository": {
+		"type": "git",
+		"url": "https://github.com/ollyxar/vscode-git-ui.git"
+	},
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Visualization"
+  ],
+  "keywords": [
+    "git",
+    "log",
+    "graph",
+    "blame",
+    "annotate"
+  ],
+  "icon": "media/icon.png",
+  "main": "./out/extension.js",
+  "extensionDependencies": [
+    "vscode.git"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "viewsContainers": {
+      "panel": [
+        {
+          "id": "gitUi",
+          "title": "Git",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "gitUi": [
+        {
+          "id": "gitUi.log",
+          "name": "Log",
+          "type": "webview",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "gitUi.annotate",
+        "title": "Annotate with Git Blame",
+        "category": "Git UI"
+      },
+      {
+        "command": "gitUi.closeAnnotations",
+        "title": "Close Annotations",
+        "category": "Git UI"
+      },
+      {
+        "command": "gitUi.annotateDiff",
+        "title": "Annotate Both Sides",
+        "category": "Git UI",
+        "icon": "$(git-commit)"
+      },
+      {
+        "command": "gitUi.closeDiffAnnotations",
+        "title": "Close Annotations",
+        "category": "Git UI",
+        "icon": "$(eye-closed)"
+      },
+      {
+        "command": "gitUi.showLineDiff",
+        "title": "Show Diff",
+        "category": "Git UI"
+      },
+      {
+        "command": "gitUi.annotatePrevious",
+        "title": "Annotate Previous Revision",
+        "category": "Git UI"
+      },
+      {
+        "command": "gitUi.showLineInLog",
+        "title": "Show Commit in Git Log",
+        "category": "Git UI"
+      },
+      {
+        "command": "gitUi.fileHistory",
+        "title": "Show File History",
+        "category": "Git UI"
+      },
+      {
+        "command": "gitUi.refresh",
+        "title": "Refresh",
+        "category": "Git UI",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "gitUi.fetch",
+        "title": "Fetch All Remotes",
+        "category": "Git UI",
+        "icon": "$(repo-fetch)"
+      }
+    ],
+    "menus": {
+      "editor/lineNumber/context": [
+        {
+          "command": "gitUi.annotate",
+          "when": "resourceScheme =~ /^(file|git|git-ui)$/ && (isInDiffLeftEditor && !gitUi.annotatedOriginal || !isInDiffLeftEditor && !gitUi.annotated)",
+          "group": "1_gitUi@1"
+        },
+        {
+          "command": "gitUi.closeAnnotations",
+          "when": "resourceScheme =~ /^(file|git|git-ui)$/ && (isInDiffLeftEditor && gitUi.annotatedOriginal || !isInDiffLeftEditor && gitUi.annotated)",
+          "group": "1_gitUi@1"
+        },
+        {
+          "command": "gitUi.showLineDiff",
+          "when": "resourceScheme =~ /^(file|git|git-ui)$/ && (isInDiffLeftEditor && gitUi.annotatedOriginal || !isInDiffLeftEditor && gitUi.annotated)",
+          "group": "1_gitUi@2"
+        },
+        {
+          "command": "gitUi.annotatePrevious",
+          "when": "resourceScheme =~ /^(file|git|git-ui)$/ && (isInDiffLeftEditor && gitUi.annotatedOriginal || !isInDiffLeftEditor && gitUi.annotated)",
+          "group": "1_gitUi@3"
+        },
+        {
+          "command": "gitUi.showLineInLog",
+          "when": "resourceScheme =~ /^(file|git|git-ui)$/ && (isInDiffLeftEditor && gitUi.annotatedOriginal || !isInDiffLeftEditor && gitUi.annotated)",
+          "group": "1_gitUi@4"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "gitUi.annotate",
+          "when": "resourceScheme =~ /^(file|git|git-ui)$/ && (isInDiffLeftEditor && !gitUi.annotatedOriginal || !isInDiffLeftEditor && !gitUi.annotated)",
+          "group": "z_gitUi@1"
+        },
+        {
+          "command": "gitUi.closeAnnotations",
+          "when": "resourceScheme =~ /^(file|git|git-ui)$/ && (isInDiffLeftEditor && gitUi.annotatedOriginal || !isInDiffLeftEditor && gitUi.annotated)",
+          "group": "z_gitUi@1"
+        },
+        {
+          "command": "gitUi.fileHistory",
+          "when": "resourceScheme =~ /^(file|git|git-ui)$/",
+          "group": "z_gitUi@2"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "gitUi.annotateDiff",
+          "when": "isInDiffEditor && resourceScheme =~ /^(file|git|git-ui)$/ && !gitUi.annotated && !gitUi.annotatedOriginal",
+          "group": "navigation@1"
+        },
+        {
+          "command": "gitUi.closeDiffAnnotations",
+          "when": "isInDiffEditor && resourceScheme =~ /^(file|git|git-ui)$/ && (gitUi.annotated || gitUi.annotatedOriginal)",
+          "group": "navigation@1"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "gitUi.fileHistory",
+          "when": "resourceScheme == file && !explorerResourceIsRoot",
+          "group": "z_gitUi@1"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "gitUi.refresh",
+          "when": "view == gitUi.log",
+          "group": "navigation@1"
+        },
+        {
+          "command": "gitUi.fetch",
+          "when": "view == gitUi.log",
+          "group": "navigation@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "gitUi.showLineDiff",
+          "when": "false"
+        },
+        {
+          "command": "gitUi.annotatePrevious",
+          "when": "false"
+        },
+        {
+          "command": "gitUi.showLineInLog",
+          "when": "false"
+        },
+        {
+          "command": "gitUi.annotateDiff",
+          "when": "false"
+        },
+        {
+          "command": "gitUi.closeDiffAnnotations",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Git UI",
+      "properties": {
+        "gitUi.annotations.openDiffOnClick": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open the diff of a commit when its annotation is clicked."
+        },
+        "gitUi.annotations.ignoreWhitespace": {
+          "type": "boolean",
+          "default": true,
+          "description": "Skip commits that only changed whitespace when annotating."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -w -p .",
+    "test": "npm run compile && node --test test/*.test.js",
+    "package": "npm run compile && vsce package"
+  },
+  "dependencies": {
+    "@vscode/codicons": "^0.0.46-24"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "~1.100.0",
+    "@vscode/vsce": "^4.1.1",
+    "typescript": "^7.1.2"
+  }
+}
